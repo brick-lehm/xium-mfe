@@ -1,0 +1,30 @@
+{
+  "name": "create-xium-mfe",
+  "version": "0.0.1",
+  "description": "xium MFE リモートテンプレートの scaffold CLI",
+  "type": "module",
+  "bin": {
+    "create-xium-mfe": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "template"
+  ],
+  "comment:files": "npm publish 前に ../template を cli/template/ にコピーするビルドステップが必要。prepublishOnly スクリプトで対応予定。",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "fs-extra": "^11.3.0",
+    "prompts": "^2.4.2"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^24.9.2",
+    "@types/prompts": "^2.4.9",
+    "tsx": "^4.19.4",
+    "typescript": "~5.8.0"
+  }
+}
