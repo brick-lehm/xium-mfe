@@ -50,6 +50,7 @@ graph TB
 - [コンポーネント開発](guides/developing-components.md) --- exposes の追加・props 設計・API 連携
 - [環境変数の管理](guides/environment-variables.md) --- env.js パターンの仕組みと使い方
 - [Module Federation](guides/module-federation.md) --- createFederation() の設定と仕組み
+- [Next.js ホスト統合](guides/nextjs-integration.md) --- Next.js から Module Federation リモートを CSR ロードする方法
 - [E2E テスト](guides/testing.md) --- Playwright によるテスト
 - [Docker ビルド](guides/docker-build.md) --- Dockerfile の構成とマルチプラットフォーム対応
 

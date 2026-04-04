@@ -117,22 +117,27 @@ export default defineConfig({
 
 ホスト側の Next.js アプリは、Module Federation を使ってリモートのコンポーネントを CSR（Client-Side Rendering）でロードします。
 
+xium-mfe v2 では `@module-federation/nextjs-mf` は使用せず、ESM の `import()` でリモートの `remoteEntry.js` を直接ロードする方式を採用しています。これは Next.js 16（Turbopack）/ React 19 との互換性を確保するためです。
+
 ```typescript
-// ホスト側の Next.js コード（概要）
-import dynamic from 'next/dynamic';
+// ホスト側のリモートロード（概要）
+import { loadRemoteModule } from '@/lib/load-remote';
 
-const PlanSelector = dynamic(
-  () => import('plan-selector/PlanSelector'),
-  { ssr: false }  // CSR のみ（Module Federation は SSR 非対応）
+const mod = await loadRemoteModule<{ default: ComponentType }>(
+  'http://localhost:3001/remoteEntry.js',
+  './PlanSelector',
 );
-
-export default function Page() {
-  return <PlanSelector onSelectPlan={(id) => console.log(id)} />;
-}
+const PlanSelector = mod.default;
 ```
 
-ホスト側の詳細な設定はホストリポジトリの責務です。リモート側で意識する必要はありません。
+主な注意点:
+
+- ホストの React を `container.init()` の shared scope で渡す必要がある（複数 React インスタンス問題の回避）
+- リモートの CSS は別途 `<link>` タグで注入が必要
+- リモートは `pnpm dev` ではなく `pnpm build && vite preview` で配信する（dev mode の `remoteEntry.js` は Vite 固有のパスに依存するため）
+
+**詳細は [Next.js ホスト統合ガイド](nextjs-integration.md) を参照してください。** 動作するサンプルが `src/sandbox/nextjs-host/` にあります。
 
 ---
 
-**次に読む**: [E2E テスト](testing.md) | [コンポーネント開発](developing-components.md)
+**次に読む**: [Next.js ホスト統合](nextjs-integration.md) | [E2E テスト](testing.md) | [コンポーネント開発](developing-components.md)
