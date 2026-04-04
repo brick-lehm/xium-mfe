@@ -7,7 +7,7 @@ Vite + React + Module Federation で構成され、CLI (`create-xium-mfe`) で�
 
 ```bash
 # 1. CLI でプロジェクトを生成
-npx create-xium-mfe@latest my-remote
+npx @brick-lehm/create-xium-mfe@latest@latest my-remote
 
 # 2. ディレクトリに移動
 cd my-remote
